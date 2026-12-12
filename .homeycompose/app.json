@@ -1,0 +1,26 @@
+{
+  "id": "com.jorgkampmann.geminitts",
+  "version": "1.0.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": ["local"],
+  "brandColor": "#4285F4",
+  "name": {
+    "en": "Gemini TTS Cast",
+    "de": "Gemini TTS Cast"
+  },
+  "description": {
+    "en": "Speak text on Chromecast devices with Gemini TTS voices",
+    "de": "Text mit Gemini-TTS-Stimmen auf Chromecast-Geräten ausgeben"
+  },
+  "category": ["tools"],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Jörg Kampmann"
+  }
+}

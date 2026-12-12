@@ -1,0 +1,30 @@
+{
+  "id": "speak",
+  "title": {
+    "en": "Speak text",
+    "de": "Text sprechen"
+  },
+  "titleFormatted": {
+    "en": "Speak [[text]]",
+    "de": "Spreche [[text]]"
+  },
+  "hint": {
+    "en": "Speaks the text with the voice and style configured on the device, at the current Chromecast volume.",
+    "de": "Spricht den Text mit Stimme und Stil des Geräts bei der aktuellen Lautstärke des Chromecasts."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=chromecast"
+    },
+    {
+      "type": "text",
+      "name": "text",
+      "placeholder": {
+        "en": "Text to speak",
+        "de": "Zu sprechender Text"
+      }
+    }
+  ]
+}

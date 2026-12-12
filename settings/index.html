@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <script type='text/javascript' src='/homey.js' data-origin='settings'></script>
+</head>
+<body>
+  <header class='homey-header'>
+    <h1 class='homey-title'>Gemini TTS Cast</h1>
+    <p class='homey-subtitle'>Gemini API key (Google AI Studio / aistudio.google.com/apikey)</p>
+  </header>
+
+  <fieldset class='homey-form-fieldset'>
+    <div class='homey-form-group'>
+      <label class='homey-form-label' for='apiKey'>API key</label>
+      <input class='homey-form-input' id='apiKey' type='password' autocomplete='off' placeholder='AIza...' />
+    </div>
+  </fieldset>
+
+  <button id='save' class='homey-button-primary-full'>Save</button>
+
+  <script type='text/javascript'>
+    function onHomeyReady(Homey) {
+      var input = document.getElementById('apiKey');
+      var button = document.getElementById('save');
+
+      Homey.get('apiKey', function (err, value) {
+        if (err) return Homey.alert(err);
+        if (value) input.value = value;
+        Homey.ready();
+      });
+
+      button.addEventListener('click', function () {
+        Homey.set('apiKey', input.value.trim(), function (err) {
+          if (err) return Homey.alert(err);
+          Homey.alert('Saved / Gespeichert');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

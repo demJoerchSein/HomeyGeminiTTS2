@@ -1,0 +1,426 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "com.jorgkampmann.geminitts",
+  "version": "1.0.0",
+  "compatibility": ">=12.2.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "brandColor": "#4285F4",
+  "name": {
+    "en": "Gemini TTS Cast",
+    "de": "Gemini TTS Cast"
+  },
+  "description": {
+    "en": "Speak text on Chromecast devices with Gemini TTS voices",
+    "de": "Text mit Gemini-TTS-Stimmen auf Chromecast-Geräten ausgeben"
+  },
+  "category": [
+    "tools"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Jörg Kampmann"
+  },
+  "flow": {
+    "actions": [
+      {
+        "id": "speak",
+        "title": {
+          "en": "Speak text",
+          "de": "Text sprechen"
+        },
+        "titleFormatted": {
+          "en": "Speak [[text]]",
+          "de": "Spreche [[text]]"
+        },
+        "hint": {
+          "en": "Speaks the text with the voice and style configured on the device, at the current Chromecast volume.",
+          "de": "Spricht den Text mit Stimme und Stil des Geräts bei der aktuellen Lautstärke des Chromecasts."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=chromecast"
+          },
+          {
+            "type": "text",
+            "name": "text",
+            "placeholder": {
+              "en": "Text to speak",
+              "de": "Zu sprechender Text"
+            }
+          }
+        ]
+      },
+      {
+        "id": "speak_advanced",
+        "title": {
+          "en": "Speak text (custom voice & volume)",
+          "de": "Text sprechen (eigene Stimme & Lautstärke)"
+        },
+        "titleFormatted": {
+          "en": "Speak [[text]] with voice [[voice]] at [[volume]] — style [[style]]",
+          "de": "Spreche [[text]] mit Stimme [[voice]] bei [[volume]] — Stil [[style]]"
+        },
+        "hint": {
+          "en": "Overrides voice, volume and style of the device for this announcement. Leave style empty to use the device style.",
+          "de": "Überschreibt Stimme, Lautstärke und Stil des Geräts für diese Durchsage. Stil leer lassen für den Stil des Geräts."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=chromecast"
+          },
+          {
+            "type": "text",
+            "name": "text",
+            "placeholder": {
+              "en": "Text to speak",
+              "de": "Zu sprechender Text"
+            }
+          },
+          {
+            "type": "autocomplete",
+            "name": "voice",
+            "placeholder": {
+              "en": "Voice",
+              "de": "Stimme"
+            }
+          },
+          {
+            "type": "range",
+            "name": "volume",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "label": "%",
+            "labelMultiplier": 1,
+            "labelDecimals": 0
+          },
+          {
+            "type": "text",
+            "name": "style",
+            "required": false,
+            "placeholder": {
+              "en": "Style, e.g. Say cheerfully",
+              "de": "Stil, z. B. Sprich fröhlich"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Chromecast",
+        "de": "Chromecast"
+      },
+      "class": "speaker",
+      "capabilities": [],
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "lan"
+      ],
+      "images": {
+        "small": "/drivers/chromecast/assets/images/small.png",
+        "large": "/drivers/chromecast/assets/images/large.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Voice (Gemini TTS)",
+            "de": "Stimme (Gemini TTS)"
+          },
+          "children": [
+            {
+              "id": "voice",
+              "type": "dropdown",
+              "value": "Kore",
+              "label": {
+                "en": "Voice",
+                "de": "Stimme"
+              },
+              "values": [
+                {
+                  "id": "Zephyr",
+                  "label": {
+                    "en": "Zephyr (Bright)"
+                  }
+                },
+                {
+                  "id": "Puck",
+                  "label": {
+                    "en": "Puck (Upbeat)"
+                  }
+                },
+                {
+                  "id": "Charon",
+                  "label": {
+                    "en": "Charon (Informative)"
+                  }
+                },
+                {
+                  "id": "Kore",
+                  "label": {
+                    "en": "Kore (Firm)"
+                  }
+                },
+                {
+                  "id": "Fenrir",
+                  "label": {
+                    "en": "Fenrir (Excitable)"
+                  }
+                },
+                {
+                  "id": "Leda",
+                  "label": {
+                    "en": "Leda (Youthful)"
+                  }
+                },
+                {
+                  "id": "Orus",
+                  "label": {
+                    "en": "Orus (Firm)"
+                  }
+                },
+                {
+                  "id": "Aoede",
+                  "label": {
+                    "en": "Aoede (Breezy)"
+                  }
+                },
+                {
+                  "id": "Callirrhoe",
+                  "label": {
+                    "en": "Callirrhoe (Easy-going)"
+                  }
+                },
+                {
+                  "id": "Autonoe",
+                  "label": {
+                    "en": "Autonoe (Bright)"
+                  }
+                },
+                {
+                  "id": "Enceladus",
+                  "label": {
+                    "en": "Enceladus (Breathy)"
+                  }
+                },
+                {
+                  "id": "Iapetus",
+                  "label": {
+                    "en": "Iapetus (Clear)"
+                  }
+                },
+                {
+                  "id": "Umbriel",
+                  "label": {
+                    "en": "Umbriel (Easy-going)"
+                  }
+                },
+                {
+                  "id": "Algieba",
+                  "label": {
+                    "en": "Algieba (Smooth)"
+                  }
+                },
+                {
+                  "id": "Despina",
+                  "label": {
+                    "en": "Despina (Smooth)"
+                  }
+                },
+                {
+                  "id": "Erinome",
+                  "label": {
+                    "en": "Erinome (Clear)"
+                  }
+                },
+                {
+                  "id": "Algenib",
+                  "label": {
+                    "en": "Algenib (Gravelly)"
+                  }
+                },
+                {
+                  "id": "Rasalgethi",
+                  "label": {
+                    "en": "Rasalgethi (Informative)"
+                  }
+                },
+                {
+                  "id": "Laomedeia",
+                  "label": {
+                    "en": "Laomedeia (Upbeat)"
+                  }
+                },
+                {
+                  "id": "Achernar",
+                  "label": {
+                    "en": "Achernar (Soft)"
+                  }
+                },
+                {
+                  "id": "Alnilam",
+                  "label": {
+                    "en": "Alnilam (Firm)"
+                  }
+                },
+                {
+                  "id": "Schedar",
+                  "label": {
+                    "en": "Schedar (Even)"
+                  }
+                },
+                {
+                  "id": "Gacrux",
+                  "label": {
+                    "en": "Gacrux (Mature)"
+                  }
+                },
+                {
+                  "id": "Pulcherrima",
+                  "label": {
+                    "en": "Pulcherrima (Forward)"
+                  }
+                },
+                {
+                  "id": "Achird",
+                  "label": {
+                    "en": "Achird (Friendly)"
+                  }
+                },
+                {
+                  "id": "Zubenelgenubi",
+                  "label": {
+                    "en": "Zubenelgenubi (Casual)"
+                  }
+                },
+                {
+                  "id": "Vindemiatrix",
+                  "label": {
+                    "en": "Vindemiatrix (Gentle)"
+                  }
+                },
+                {
+                  "id": "Sadachbia",
+                  "label": {
+                    "en": "Sadachbia (Lively)"
+                  }
+                },
+                {
+                  "id": "Sadaltager",
+                  "label": {
+                    "en": "Sadaltager (Knowledgeable)"
+                  }
+                },
+                {
+                  "id": "Sulafat",
+                  "label": {
+                    "en": "Sulafat (Warm)"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "style",
+              "type": "text",
+              "value": "",
+              "label": {
+                "en": "Style instruction",
+                "de": "Stil-Anweisung"
+              },
+              "hint": {
+                "en": "Optional, e.g. 'Say in a calm, slow voice'. It is put in front of the text.",
+                "de": "Optional, z. B. 'Sprich ruhig und langsam'. Wird dem Text vorangestellt."
+              }
+            },
+            {
+              "id": "model",
+              "type": "dropdown",
+              "value": "gemini-3.8-flash-lite-tts",
+              "label": {
+                "en": "Model",
+                "de": "Modell"
+              },
+              "values": [
+                {
+                  "id": "gemini-3.8-flash-lite-tts",
+                  "label": {
+                    "en": "Gemini 3.8 Flash-Lite TTS (fastest)",
+                    "de": "Gemini 3.8 Flash-Lite TTS (am schnellsten)"
+                  }
+                },
+                {
+                  "id": "gemini-3.8-flash-tts",
+                  "label": {
+                    "en": "Gemini 3.8 Flash TTS (quality)",
+                    "de": "Gemini 3.8 Flash TTS (Qualität)"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "temperature",
+              "type": "number",
+              "value": 1,
+              "min": 0,
+              "max": 2,
+              "step": 0.1,
+              "label": {
+                "en": "Temperature (expressiveness)",
+                "de": "Temperature (Ausdrucksvielfalt)"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Network",
+            "de": "Netzwerk"
+          },
+          "children": [
+            {
+              "id": "host",
+              "type": "label",
+              "value": "-",
+              "label": {
+                "en": "IP address (updated automatically)",
+                "de": "IP-Adresse (wird automatisch aktualisiert)"
+              }
+            }
+          ]
+        }
+      ],
+      "id": "chromecast"
+    }
+  ]
+}

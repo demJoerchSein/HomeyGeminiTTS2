@@ -1,0 +1,57 @@
+{
+  "id": "speak_advanced",
+  "title": {
+    "en": "Speak text (custom voice & volume)",
+    "de": "Text sprechen (eigene Stimme & Lautstärke)"
+  },
+  "titleFormatted": {
+    "en": "Speak [[text]] with voice [[voice]] at [[volume]] — style [[style]]",
+    "de": "Spreche [[text]] mit Stimme [[voice]] bei [[volume]] — Stil [[style]]"
+  },
+  "hint": {
+    "en": "Overrides voice, volume and style of the device for this announcement. Leave style empty to use the device style.",
+    "de": "Überschreibt Stimme, Lautstärke und Stil des Geräts für diese Durchsage. Stil leer lassen für den Stil des Geräts."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=chromecast"
+    },
+    {
+      "type": "text",
+      "name": "text",
+      "placeholder": {
+        "en": "Text to speak",
+        "de": "Zu sprechender Text"
+      }
+    },
+    {
+      "type": "autocomplete",
+      "name": "voice",
+      "placeholder": {
+        "en": "Voice",
+        "de": "Stimme"
+      }
+    },
+    {
+      "type": "range",
+      "name": "volume",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "label": "%",
+      "labelMultiplier": 1,
+      "labelDecimals": 0
+    },
+    {
+      "type": "text",
+      "name": "style",
+      "required": false,
+      "placeholder": {
+        "en": "Style, e.g. Say cheerfully",
+        "de": "Stil, z. B. Sprich fröhlich"
+      }
+    }
+  ]
+}
